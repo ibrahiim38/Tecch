@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --techroot-navy: #03045e;
+  --techroot-blue: #0077b6;
+  --techroot-cyan: #00b4d8;
+  --techroot-light-blue: #90e0ef;
+  --techroot-pale-blue: #caf0f8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-slate-900 antialiased selection:bg-techroot-light-blue selection:text-techroot-navy;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-techroot-blue;
+  }
+}
+
+@keyframes subtle-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-reveal-progress {
+  animation: subtle-progress 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .admin-input {
+    @apply block w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition focus:border-techroot-blue focus:ring-2 focus:ring-techroot-light-blue/50;
+  }
+}
