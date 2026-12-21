@@ -26,7 +26,8 @@ export default function StudentRegisterPage() {
       return;
     }
 
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
     const firstName = String(formData.get("firstName") ?? "").trim();
     const lastName = String(formData.get("lastName") ?? "").trim();
     const email = String(formData.get("email") ?? "").trim().toLowerCase();
@@ -83,7 +84,7 @@ export default function StudentRegisterPage() {
       setSuccessMessage(
         "Account created! Please check your email inbox and click the verification link to activate your TechRoot student account."
       );
-      e.currentTarget.reset();
+      form.reset();
     } catch {
       setErrorMessage(
         "Unable to connect to authentication service. Please check your configuration and try again."
@@ -117,7 +118,7 @@ export default function StudentRegisterPage() {
                 required
                 autoComplete="given-name"
                 placeholder="First name"
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-techroot-blue focus:outline-none focus:ring-2 focus:ring-techroot-light-blue"
+                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-techroot-blue focus:outline-none focus:ring-2 focus:ring-techroot-light-blue"
               />
             </div>
           </div>
@@ -138,7 +139,7 @@ export default function StudentRegisterPage() {
                 required
                 autoComplete="family-name"
                 placeholder="Last name"
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-techroot-blue focus:outline-none focus:ring-2 focus:ring-techroot-light-blue"
+                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-techroot-blue focus:outline-none focus:ring-2 focus:ring-techroot-light-blue"
               />
             </div>
           </div>
@@ -159,7 +160,7 @@ export default function StudentRegisterPage() {
               type="email"
               required
               autoComplete="email"
-              placeholder="student@example.com"
+              placeholder="you@example.com"
               className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-techroot-blue focus:outline-none focus:ring-2 focus:ring-techroot-light-blue"
             />
           </div>
@@ -179,9 +180,8 @@ export default function StudentRegisterPage() {
               name="password"
               type="password"
               required
-              minLength={8}
               autoComplete="new-password"
-              placeholder="Minimum 8 characters"
+              placeholder="Create a strong password"
               className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-techroot-blue focus:outline-none focus:ring-2 focus:ring-techroot-light-blue"
             />
           </div>
@@ -201,30 +201,23 @@ export default function StudentRegisterPage() {
               name="confirmPassword"
               type="password"
               required
-              minLength={8}
               autoComplete="new-password"
-              placeholder="Re-enter your password"
+              placeholder="Confirm your password"
               className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-techroot-blue focus:outline-none focus:ring-2 focus:ring-techroot-light-blue"
             />
           </div>
         </div>
 
         {errorMessage && (
-          <div
-            role="alert"
-            className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700"
-          >
+          <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{errorMessage}</span>
           </div>
         )}
 
         {successMessage && (
-          <div
-            role="status"
-            className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800"
-          >
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+          <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{successMessage}</span>
           </div>
         )}
@@ -232,21 +225,21 @@ export default function StudentRegisterPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-xl bg-techroot-navy px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-techroot-blue disabled:cursor-not-allowed disabled:opacity-60"
+          className="w-full rounded-xl bg-techroot-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-techroot-blue disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading ? "Creating Account..." : "Create Account"}
         </button>
       </form>
 
-      <div className="mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-600">
+      <p className="mt-6 text-center text-sm text-slate-600">
         Already have a student account?{" "}
         <Link
           href="/auth/login"
-          className="font-semibold text-techroot-blue hover:text-techroot-navy hover:underline"
+          className="font-semibold text-techroot-blue hover:underline"
         >
-          Sign In
+          Sign in
         </Link>
-      </div>
+      </p>
     </AuthShell>
   );
 }
