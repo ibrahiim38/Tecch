@@ -26,7 +26,8 @@ export default function ForgotPasswordPage() {
       return;
     }
 
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
     const email = String(formData.get("email") ?? "").trim().toLowerCase();
 
     if (!isValidEmail(email)) {
@@ -49,7 +50,7 @@ export default function ForgotPasswordPage() {
       setSuccessMessage(
         "If an account exists for that email, a password reset link has been sent. Please check your inbox."
       );
-      e.currentTarget.reset();
+      form.reset();
     } catch {
       setErrorMessage(
         "Unable to send reset link right now. Please try again."
